@@ -41,6 +41,7 @@ import io.github.first_uninteresting_username.ahoy.ui.HomeTab
 import io.github.first_uninteresting_username.ahoy.ui.ImportDialog
 import io.github.first_uninteresting_username.ahoy.ui.NumberScreen
 import io.github.first_uninteresting_username.ahoy.ui.PickContactScreen
+import io.github.first_uninteresting_username.ahoy.ui.RepliesScreen
 import io.github.first_uninteresting_username.ahoy.ui.SettingsScreen
 import io.github.first_uninteresting_username.ahoy.ui.SetupScreen
 import kotlinx.serialization.Serializable
@@ -58,6 +59,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object SettingsKey : NavKey
 @Serializable data object BlockedKey : NavKey
 @Serializable data object AboutKey : NavKey
+@Serializable data object RepliesKey : NavKey
 
 class MainActivity : ComponentActivity() {
     private var pending by mutableStateOf<Intent?>(null)
@@ -152,6 +154,7 @@ private fun Main(intent: Intent?, onHandled: () -> Unit) {
             }
             entry<SettingsKey> { SettingsScreen(back, open = { stack.add(it) }, onImport = { importing = it }) }
             entry<BlockedKey> { BlockedScreen(back) }
+            entry<RepliesKey> { RepliesScreen(back) }
             entry<AboutKey> { AboutScreen(back) }
         },
     )

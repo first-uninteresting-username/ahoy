@@ -4,7 +4,7 @@ A phone and contacts app for Android, in Material 3 Expressive with Material You
 
 ![Contact page, incoming call, call history, unknown number and favourites](docs/screenshots.png)
 
-- Call screen with mute, hold, keypad, audio output, second call, swap and merge. Slide to answer or decline, or decline with a text
+- Call screen with mute, hold, keypad, audio output, second call, swap and merge. Slide to answer or decline, or decline with a text you wrote yourself
 - Call history grouped by day and caller, and a dialpad that finds contacts by name (T9)
 - Works on Android's own contacts, so other apps and sync such as DAVx⁵ see the same ones
 - Blocked numbers, plus silencing or declining callers who aren't in your contacts or hide their number

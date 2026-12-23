@@ -6,11 +6,16 @@ import io.github.first_uninteresting_username.ahoy.logic.ScreenAction
 import io.github.first_uninteresting_username.ahoy.logic.ScreeningRules
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.serialization.json.Json
+
+val DEFAULT_REPLIES = listOf("Can't talk right now.", "I'll call you back.", "On my way.", "Text me, please.")
 
 data class Settings(
     val screening: ScreeningRules = ScreeningRules(),
     val sortByLastName: Boolean = false,
     val dialpadTones: Boolean = true,
+    /** Texts offered when declining a call. */
+    val replies: List<String> = DEFAULT_REPLIES,
     /** The user chose to use Ahoy without making it the phone app. */
     val setupSkipped: Boolean = false,
 )
@@ -22,6 +27,8 @@ class Prefs(context: Context) {
             screening = ScreeningRules(action("unknown"), action("hidden")),
             sortByLastName = store.getBoolean("sortByLastName", false),
             dialpadTones = store.getBoolean("dialpadTones", true),
+            replies = store.getString("replies", null)
+                ?.let { runCatching { Json.decodeFromString<List<String>>(it) }.getOrNull() } ?: DEFAULT_REPLIES,
             setupSkipped = store.getBoolean("setupSkipped", false),
         ),
     )
@@ -38,6 +45,7 @@ class Prefs(context: Context) {
             putString("hidden", new.screening.hidden.name)
             putBoolean("sortByLastName", new.sortByLastName)
             putBoolean("dialpadTones", new.dialpadTones)
+            putString("replies", Json.encodeToString(new.replies))
             putBoolean("setupSkipped", new.setupSkipped)
         }
     }

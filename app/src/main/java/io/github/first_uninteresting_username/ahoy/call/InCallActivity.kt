@@ -92,6 +92,7 @@ import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.Morph
 import io.github.first_uninteresting_username.ahoy.MainActivity
 import io.github.first_uninteresting_username.ahoy.R
+import io.github.first_uninteresting_username.ahoy.app
 import io.github.first_uninteresting_username.ahoy.ui.AppTheme
 import io.github.first_uninteresting_username.ahoy.ui.Avatar
 import io.github.first_uninteresting_username.ahoy.ui.DialKeys
@@ -265,13 +266,12 @@ private fun OtherCall(call: CallSnapshot, canSwap: Boolean) {
     }
 }
 
-private val replies = listOf("Can't talk right now.", "I'll call you back.", "On my way.", "Text me, please.")
-
 @Composable
 private fun IncomingControls(call: CallSnapshot) {
+    val replies = LocalContext.current.app.prefs.settings.collectAsState().value.replies
     var replying by remember { mutableStateOf(false) }
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        if (call.canReplyByText) {
+        if (call.canReplyByText && replies.isNotEmpty()) {
             FilledTonalButton(onClick = { replying = true }, shapes = ButtonDefaults.shapes()) {
                 Symbol(R.drawable.ic_chat)
                 Text("Reply with a text", Modifier.padding(start = 8.dp))

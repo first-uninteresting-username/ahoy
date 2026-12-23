@@ -52,6 +52,7 @@ import androidx.navigation3.runtime.NavKey
 import io.github.first_uninteresting_username.ahoy.AboutKey
 import io.github.first_uninteresting_username.ahoy.BlockedKey
 import io.github.first_uninteresting_username.ahoy.R
+import io.github.first_uninteresting_username.ahoy.RepliesKey
 import io.github.first_uninteresting_username.ahoy.app
 import io.github.first_uninteresting_username.ahoy.call.Dialing
 import io.github.first_uninteresting_username.ahoy.call.formatNumber
@@ -135,10 +136,13 @@ fun SettingsScreen(onBack: () -> Unit, open: (NavKey) -> Unit, onImport: (Uri) -
             }
 
             SectionTitle("Calls")
-            SwitchItem(0, 2, "Dialpad tones", R.drawable.ic_dialpad, settings.dialpadTones) { on ->
+            SwitchItem(0, 3, "Dialpad tones", R.drawable.ic_dialpad, settings.dialpadTones) { on ->
                 app.prefs.update { it.copy(dialpadTones = on) }
             }
-            GroupItem(1, 2, "Clear call history", leading = { Symbol(R.drawable.ic_delete) }) { clearing = true }
+            GroupItem(
+                1, 3, "Text replies", supporting = "Messages offered when you decline a call", leading = { Symbol(R.drawable.ic_chat) },
+            ) { open(RepliesKey) }
+            GroupItem(2, 3, "Clear call history", leading = { Symbol(R.drawable.ic_delete) }) { clearing = true }
 
             SectionTitle("App")
             GroupItem(
